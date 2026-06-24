@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>国际站平台运营链路 · 资料整理</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --orange:#FF6A00; --orange-dark:#E55F00; --navy:#1E3A8A; --navy-dark:#162B66;
+  --bg:#FAFAFA; --card:#FFFFFF; --text:#1F1F1F; --muted:#6B7280;
+  --border:#E5E7EB; --hot:#EF4444; --new:#10B981;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",Inter,Roboto,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;font-size:14px}
+header{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);color:#fff;padding:36px 24px}
+.header-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px}
+.brand h1{font-size:26px;font-weight:700;margin-bottom:6px;letter-spacing:.5px}
+.brand p{font-size:14px;opacity:.92}
+.brand .tag{display:inline-block;background:rgba(255,255,255,.22);padding:3px 12px;border-radius:12px;font-size:12px;margin-top:8px}
+.meta-info{font-size:13px;opacity:.95;text-align:right;line-height:1.9}
+.meta-info .badge{display:inline-block;background:rgba(255,255,255,.22);padding:2px 10px;border-radius:11px;font-size:12px}
+
+.nav{background:#fff;border-bottom:1px solid var(--border);padding:14px 24px;position:sticky;top:0;z-index:50;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nav-inner .label{color:var(--muted);font-size:12px;margin-right:4px}
+.nav a{padding:6px 12px;background:#fff;border:1px solid var(--border);border-radius:6px;font-size:13px;color:var(--navy);text-decoration:none;transition:all .15s;white-space:nowrap}
+.nav a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+main{max-width:1280px;margin:0 auto;padding:28px 24px}
+
+.intro{background:#fff;border-left:4px solid var(--orange);padding:14px 18px;border-radius:4px;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,.04);color:var(--muted);font-size:13px}
+.intro strong{color:var(--text)}
+
+.section{margin-bottom:32px;scroll-margin-top:80px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--navy)}
+.section-num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0}
+.section-title{font-size:19px;font-weight:600;color:var(--navy)}
+.section-desc{color:var(--muted);font-size:13px;flex:1;text-align:right}
+.section-count{background:#FFF1E5;color:var(--orange);font-size:11px;padding:3px 10px;border-radius:10px;font-weight:600}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:all .15s;text-decoration:none;color:inherit;display:flex;flex-direction:column;position:relative}
+.card:hover{box-shadow:0 4px 14px rgba(0,0,0,.08);transform:translateY(-1px);border-color:var(--orange)}
+.card.no-link{cursor:default;background:#FAFBFC;border-style:dashed}
+.card.no-link:hover{box-shadow:none;transform:none;border-color:var(--border)}
+.card-name{font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.card.no-link .card-name{color:var(--navy)}
+.card:hover .card-name{color:var(--orange)}
+.card-name .arrow{margin-left:auto;color:var(--orange);transition:transform .15s}
+.card:hover .card-name .arrow{transform:translateX(3px)}
+.card-url{font-size:11px;color:var(--muted);word-break:break-all;font-family:ui-monospace,"SF Mono",Consolas,monospace}
+.card-tag{display:inline-block;background:#EEF2FF;color:var(--navy);padding:1px 7px;border-radius:8px;font-size:10px;font-weight:500;margin-top:6px;align-self:flex-start}
+.subgroup{grid-column:1/-1;background:linear-gradient(180deg,#FFF8F0 0%,#FFFFFF 100%);border:1px solid #FFE0C2;border-radius:10px;padding:14px 16px;margin-top:4px}
+.subgroup-title{font-size:14px;font-weight:600;color:var(--orange-dark);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.subgroup-title::before{content:"↳";color:var(--orange);font-weight:700}
+.subgroup .cards{margin-top:0}
+
+.flow-overview{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:32px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.flow-overview h2{font-size:16px;color:var(--navy);margin-bottom:16px;font-weight:600}
+.flow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.flow-node{padding:12px 10px;background:linear-gradient(135deg,#1E3A8A 0%,#2B4FA0 100%);color:#fff;border-radius:8px;text-align:center;font-size:13px;font-weight:500;text-decoration:none;transition:all .15s;position:relative}
+.flow-node:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(30,58,138,.3)}
+.flow-node small{display:block;font-size:11px;opacity:.85;margin-top:3px;font-weight:400}
+
+footer{max-width:1280px;margin:32px auto 0;padding:24px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);text-align:center}
+footer a{color:var(--navy);text-decoration:none}
+
+@media (max-width:640px){
+  .header-inner{flex-direction:column}
+  .meta-info{text-align:left}
+  .cards{grid-template-columns:1fr}
+}
+@media print{
+  .nav{display:none}
+  .card{break-inside:avoid;box-shadow:none}
+  header{background:#FF6A00 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>平台运营链路 · 资料整理</h1>
+      <p>国际站行业运营 · 工业品 / 机械 / 原材料</p>
+      <span class="tag">来源：钉钉脑图《平台运营链路》</span>
+    </div>
+    <div class="meta-info">
+      <div>整理人 <span class="badge">崔同胜</span></div>
+      <div>共 <span class="badge">8 大模块 · 24 个资源</span></div>
+      <div>更新 <span class="badge">2026-06-24</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="nav">
+  <div class="nav-inner">
+    <span class="label">快速跳转 →</span>
+    <a href="#s1">①商品基建</a>
+    <a href="#s2">②优爆品运营</a>
+    <a href="#s3">③商家星级</a>
+    <a href="#s4">④广告</a>
+    <a href="#s5">⑤免费流量挑战赛</a>
+    <a href="#s6">⑥免费流量货盘</a>
+    <a href="#s7">⑦AI相关产品</a>
+    <a href="#s8">⑧平台规则情况</a>
+  </div>
+</div>
+
+<main>
+
+  <div class="intro">
+    <strong>关于本页</strong>　把钉钉脑图《平台运营链路》中的国际站运营资料整理成可点击的网页索引，按 8 大模块归类。每个卡片直接跳转到对应的语雀文档。脑图原作者：崔同胜。
+  </div>
+
+  <!-- ① 商品基建 -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">1</span>
+      <span class="section-title">商品基建</span>
+      <span class="section-desc">店铺底盘 · 服务能力建设</span>
+      <span class="section-count">9 项</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/zrm1ark4w3r0wxiv" target="_blank" rel="noopener">
+        <div class="card-name">品证 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/zrm1ark4w3r0wxiv</div>
+      </a>
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/bgllyt7clc04n4zq" target="_blank" rel="noopener">
+        <div class="card-name">三天出图 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/bgllyt7clc04n4zq</div>
+      </a>
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/moc857ivn09fmwdw" target="_blank" rel="noopener">
+        <div class="card-name">七天出样 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/moc857ivn09fmwdw</div>
+      </a>
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/mcu8gqtwm8sfebhc" target="_blank" rel="noopener">
+        <div class="card-name">本地看样 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/mcu8gqtwm8sfebhc</div>
+      </a>
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/xenpbtilyc81sdpz" target="_blank" rel="noopener">
+        <div class="card-name">本地售后 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/xenpbtilyc81sdpz</div>
+      </a>
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/hi8bdeqc3curottg" target="_blank" rel="noopener">
+        <div class="card-name">远程质保 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/hi8bdeqc3curottg</div>
+      </a>
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/bgr8kpf4i147910s" target="_blank" rel="noopener">
+        <div class="card-name">设备维修保障 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/bgr8kpf4i147910s</div>
+      </a>
+
+      <div class="subgroup">
+        <div class="subgroup-title">商家基建（子模块 · 2 项）</div>
+        <div class="cards">
+          <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/zwsewhh6gel141aq" target="_blank" rel="noopener">
+            <div class="card-name">大牌代工 <span class="arrow">→</span></div>
+            <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/zwsewhh6gel141aq</div>
+          </a>
+          <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/xwyh9ua8lrom0vfx" target="_blank" rel="noopener">
+            <div class="card-name">工程经验 <span class="arrow">→</span></div>
+            <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/xwyh9ua8lrom0vfx</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 优爆品运营 -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">2</span>
+      <span class="section-title">优爆品运营</span>
+      <span class="section-desc">爆款产品打造与节奏把控</span>
+      <span class="section-count">1 项</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://www.yuque.com/liangdan-5gae1/kenyau/imzrcmspxcx4g80c#D6wjN" target="_blank" rel="noopener">
+        <div class="card-name">优爆品运营指南 <span class="arrow">→</span></div>
+        <div class="card-url">yuque.com/liangdan-5gae1/kenyau/imzrcmspxcx4g80c</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ③ 商家星级 -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">3</span>
+      <span class="section-title">商家星级</span>
+      <span class="section-desc">商家成长体系与权益等级</span>
+      <span class="section-count">1 项</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/cog9fr/ugyk75qc8ul6pzek" target="_blank" rel="noopener">
+        <div class="card-name">商家星级体系 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/cog9fr/ugyk75qc8ul6pzek</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ④ 广告 -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">4</span>
+      <span class="section-title">广告</span>
+      <span class="section-desc">付费推广全场景投放手册</span>
+      <span class="section-count">5 项</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://www.yuque.com/lorraine-zzk6q/kbqd4x/zwp4gr6hhw8xbqgn?singleDoc" target="_blank" rel="noopener">
+        <div class="card-name">全站推 <span class="arrow">→</span></div>
+        <div class="card-url">yuque.com/lorraine-zzk6q/kbqd4x/zwp4gr6hhw8xbqgn</div>
+        <span class="card-tag">全站推产品操作白皮书</span>
+      </a>
+      <a class="card" href="https://www.yuque.com/chaike/yingxiao/zff0aw7aq06kcnpg" target="_blank" rel="noopener">
+        <div class="card-name">自动投放 <span class="arrow">→</span></div>
+        <div class="card-url">yuque.com/chaike/yingxiao/zff0aw7aq06kcnpg</div>
+      </a>
+      <a class="card" href="https://www.yuque.com/chaike/yingxiao/scidd1o8796d17wb" target="_blank" rel="noopener">
+        <div class="card-name">新品加速 <span class="arrow">→</span></div>
+        <div class="card-url">yuque.com/chaike/yingxiao/scidd1o8796d17wb</div>
+      </a>
+      <a class="card" href="https://www.yuque.com/chaike/yingxiao/qekmm914p8p26cn6" target="_blank" rel="noopener">
+        <div class="card-name">普通品成长 <span class="arrow">→</span></div>
+        <div class="card-url">yuque.com/chaike/yingxiao/qekmm914p8p26cn6</div>
+      </a>
+      <a class="card" href="https://www.yuque.com/chaike/yingxiao/efkdq1zgbnegg62m" target="_blank" rel="noopener">
+        <div class="card-name">优爆品助推 <span class="arrow">→</span></div>
+        <div class="card-url">yuque.com/chaike/yingxiao/efkdq1zgbnegg62m</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ⑤ 免费流量挑战赛 -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">5</span>
+      <span class="section-title">免费流量挑战赛</span>
+      <span class="section-desc">免费流量获取活动 · 季度赛事</span>
+      <span class="section-count">1 项</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/cog9fr/xyrud854e3gyq4fg" target="_blank" rel="noopener">
+        <div class="card-name">升星挑战赛 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/cog9fr/xyrud854e3gyq4fg</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ⑥ 免费流量货盘 -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">6</span>
+      <span class="section-title">免费流量货盘</span>
+      <span class="section-desc">招商品池 · 定制 · 海外现货</span>
+      <span class="section-count">4 项</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/opigudmlvfpcdwcc" target="_blank" rel="noopener">
+        <div class="card-name">商机品定招 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/opigudmlvfpcdwcc</div>
+      </a>
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/opigudmlvfpcdwcc" target="_blank" rel="noopener">
+        <div class="card-name">轻定制 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/opigudmlvfpcdwcc</div>
+      </a>
+      <a class="card" href="https://xingdengji.yuque.com/gotkh7/hs3yx4/zrm1ark4w3r0wxiv" target="_blank" rel="noopener">
+        <div class="card-name">深度定制 <span class="arrow">→</span></div>
+        <div class="card-url">xingdengji.yuque.com/gotkh7/hs3yx4/zrm1ark4w3r0wxiv</div>
+      </a>
+      <a class="card" href="https://localstock.yuque.com/vwkspw/ty71h9" target="_blank" rel="noopener">
+        <div class="card-name">海外现货 <span class="arrow">→</span></div>
+        <div class="card-url">localstock.yuque.com/vwkspw/ty71h9</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ⑦ AI 相关产品 -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">7</span>
+      <span class="section-title">AI 相关产品</span>
+      <span class="section-desc">AI 智能化产品矩阵</span>
+      <span class="section-count">1 项</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://www.yuque.com/liangdan-5gae1/kenyau/ikv2cgbdpom80lgt" target="_blank" rel="noopener">
+        <div class="card-name">AI 结构化商详 <span class="arrow">→</span></div>
+        <div class="card-url">yuque.com/liangdan-5gae1/kenyau/ikv2cgbdpom80lgt</div>
+        <span class="card-tag">《AI 结构化商详介绍》</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ⑧ 平台规则情况 -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <span class="section-num">8</span>
+      <span class="section-title">平台规则情况</span>
+      <span class="section-desc">规则变化与产品治理</span>
+      <span class="section-count">2 项</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://www.yuque.com/liangdan-5gae1/kenyau/ggp5gfw252gz1dg4" target="_blank" rel="noopener">
+        <div class="card-name">重铺品治理 <span class="arrow">→</span></div>
+        <div class="card-url">yuque.com/liangdan-5gae1/kenyau/ggp5gfw252gz1dg4</div>
+      </a>
+      <a class="card" href="https://www.yuque.com/liangdan-5gae1/kenyau/wcqnad" target="_blank" rel="noopener">
+        <div class="card-name">商品雷达 <span class="arrow">→</span></div>
+        <div class="card-url">yuque.com/liangdan-5gae1/kenyau/wcqnad</div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  本页内容整理自钉钉脑图 <a href="https://alidocs.dingtalk.com/i/nodes/vy20BglGWOxjGpq0CgKv4j3vVA7depqY" target="_blank" rel="noopener">《平台运营链路》</a><br>
+  整理人：崔同胜　·　国际站行业运营 / 工业品 / 机械 / 原材料　·　如发现链接失效请反馈给行业运营
+</footer>
+
+</body>
+</html>
